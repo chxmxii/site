@@ -59,8 +59,8 @@
   </section>
 
   <section class="scene c-outro"><div class="stick">
-    <a class="c-big" href="mailto:{{ $me.email }}">Get in touch</a>
-    <p class="c-links"><a href="mailto:{{ $me.email }}">{{ $me.email }}</a>{{ with $me.pgp }}<a href="{{ "pgp.asc" | relURL }}" title="{{ . }}">PGP key</a>{{ end }}{{ range $me.links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
+    <a class="c-big" href="mailto:{{ $me.proton | default $me.email }}">Get in touch</a>
+    <p class="c-links">{{ with $me.proton }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}<a href="mailto:{{ $me.email }}">{{ $me.email }}</a>{{ with $me.pgp }}<a href="{{ "pgp.asc" | relURL }}" title="{{ . }}">PGP key</a>{{ end }}{{ range where $me.links "contact" "ne" false }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
   </div></section>
 </div>
 
@@ -70,7 +70,7 @@
   {{ with $me.photo }}{{ with resources.Get (printf "img/%s" .) }}{{ with .Fill "128x128 Center webp q85" }}<img src="{{ .RelPermalink }}" width="64" height="64" alt="{{ $me.name }}">{{ end }}{{ end }}{{ end }}
 </header>
 <p>{{ $me.about }}</p>
-<p>{{ range $i, $l := $me.links }}{{ if $i }} · {{ end }}<a href="{{ .url }}">{{ .name }}</a>{{ end }} · <a href="mailto:{{ $me.email }}">{{ $me.email }}</a>{{ with $me.pgp }} · <a href="{{ "pgp.asc" | relURL }}">pgp</a></p>
+<p>{{ range $i, $l := where $me.links "contact" "ne" false }}{{ if $i }} · {{ end }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}{{ with $me.proton }} · <a href="mailto:{{ . }}">{{ . }}</a>{{ end }} · <a href="mailto:{{ $me.email }}">{{ $me.email }}</a>{{ with $me.pgp }} · <a href="{{ "pgp.asc" | relURL }}">pgp</a></p>
 <p class="pgp">{{ range $i, $c := split (replace . " " "") "" }}{{ if and $i (eq (mod $i 4) 0) }} {{ end }}{{ $c }}{{ end }}{{ else }}</p>{{ end }}
 
 <h2>What I do</h2>

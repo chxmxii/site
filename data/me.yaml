@@ -1,6 +1,8 @@
 name: Mouhib Chamsi
 handle: chxmxii
 email: chamsii.mouhib@gmail.com
+# Proton address: when set it becomes the main contact ("Get in touch") and Gmail is listed after it
+proton: ""
 location: Carthage, Tunis
 # photo for the text-mode header: drop the file in assets/img/ and put its name here (e.g. me.jpg); leave empty for none
 photo: ""
@@ -19,7 +21,8 @@ links:
   - { name: GitHub, url: "https://github.com/chxmxii" }
   - { name: LinkedIn, url: "https://www.linkedin.com/in/mouhib-chm/" }
   - { name: X, url: "https://twitter.com/chxmxii_" }
-  - { name: Spotify, url: "https://open.spotify.com/artist/14KuzLPV2nlreceeJmq9Js" }
+  # contact: false keeps a link out of "Get in touch" and the text-mode contact line (still in the blog footer)
+  - { name: Spotify, url: "https://open.spotify.com/artist/14KuzLPV2nlreceeJmq9Js", contact: false }
 
 projects:
   - name: containershell
