@@ -1,0 +1,144 @@
+name: Mouhib Chamsi
+handle: chxmxii
+email: chamsii.mouhib@gmail.com
+location: Carthage, Tunis
+# photo for the text-mode header: drop the file in assets/img/ and put its name here (e.g. me.jpg); leave empty for none
+photo: ""
+# CV linked from the ascii hands at the end of text mode; put the file at static/cv.pdf
+cv: /cv.pdf
+# OpenPGP fingerprint; the public key itself lives at static/pgp.asc. Leave empty to hide
+pgp: ""
+role: Platform · Cloud · Security
+about: "I'm a cloud infrastructure engineer at Vermeg in Tunis. Before that I spent two years on the infrastructure team at ODDO BHF. Most days it's Linux, Kubernetes and OpenShift, Terraform and Ansible. When the tooling I need doesn't exist, I write it in Go."
+do:
+  - { what: Platform engineering, how: "Kubernetes clusters from bare metal to managed, GitOps with ArgoCD and Helm, Renovate-driven upgrades." }
+  - { what: Cloud & infrastructure as code, how: "AWS and Azure, provisioned with Terraform and configured with Ansible, so an environment can be rebuilt from the repo." }
+  - { what: Security & hardening, how: "Policy with Kyverno, audit logging, cluster forensics, and cloud security assessment." }
+  - { what: Tooling, how: "Small CLIs and Kubernetes operators in Go, mostly for problems I kept hitting at work or while running CTFs." }
+links:
+  - { name: GitHub, url: "https://github.com/chxmxii" }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/mouhib-chm/" }
+  - { name: X, url: "https://twitter.com/chxmxii_" }
+  - { name: Spotify, url: "https://open.spotify.com/artist/14KuzLPV2nlreceeJmq9Js" }
+
+projects:
+  - name: containershell
+    img: containershell.png
+    vid: containershell
+    lang: go
+    url: https://github.com/chxmxii/containershell
+    what: Get a shell in any running container, distroless included. Falls back from exec to an ephemeral debug container to nsenter. Works with containerd, CRI-O, Docker and Podman.
+  - name: a3
+    img: a3.png
+    vid: a3
+    lang: go
+    url: https://github.com/chxmxii/a3
+    site: https://chxmxii.github.io/a3/
+    what: Modular, provider-agnostic cloud security assessment tool built on Steampipe. AWS and OCI.
+  - name: kalypso
+    img: kalypso.png
+    vid: kalypso
+    lang: rust
+    url: https://github.com/kalyppso/kalypso
+    site: https://kalyppso.github.io/website/
+    what: Desktop workspace for running and supervising AI agents. Sandboxes, secrets, budgets, policies and approvals.
+  - name: box
+    img: box.png
+    vid: box
+    lang: go
+    url: https://github.com/chxperiments/box
+    site: https://chxperiments.github.io/box/
+    what: Isolated runtimes for AI tools on Podman, Firecracker or Kata Containers.
+  - name: kubegoros
+    img: kubegoros.png
+    vid: kubegoros
+    lang: ansible
+    url: https://github.com/chxmxii/kubegoros
+    site: https://chxmxii.github.io/kubegoros/
+    what: Multi-cluster Kubernetes homelab built with kubeadm, Ansible and ArgoCD.
+  - name: kollektor
+    img: kollektor.png
+    vid: kollektor
+    lang: go
+    url: https://github.com/chxmxii/kollektor
+    what: Forensic evidence collection for Kubernetes clusters.
+  - name: kimo
+    img: kimo.png
+    vid: kimo
+    lang: go
+    url: https://github.com/kimo-ctf/kimo
+    site: https://kimo-ctf.github.io/kimo/
+    what: Kubernetes operator that manages CTF challenge instances, with a Helm chart and an Ansible plugin.
+  - name: challengefile
+    img: challengefile.png
+    vid: challengefile
+    lang: go
+    url: https://github.com/chxmxii/challengefile
+    what: Deploy TCP-based CTF challenges on Kubernetes from a single file.
+
+# when: shown as written; dates from linkedin.com/in/mouhib-chm
+work:
+  - when: 2026 – now
+    role: Cloud Infrastructure Engineer
+    org: Vermeg for Banking & Insurance Software
+    what: Cloud infrastructure for Vermeg's banking and insurance software. Terraform and cloud security.
+  - when: 2024 – 2026
+    role: Infrastructure Engineer
+    org: ODDO BHF
+    what: Two years on the infrastructure team. Containerised applications onto Red Hat OpenShift, automated with Ansible Automation Platform and shell, and worked with Azure and Kubernetes.
+  - when: 2023 – 2024
+    role: DevOps / Platform Engineer (intern)
+    org: Coral-io
+    what: Built bare-metal Kubernetes provisioning with Ansible, ArgoCD and Renovate. Hardened clusters with Kyverno and audit logging, plus Velero backups and Prometheus/Vector observability.
+  - when: 2023
+    role: Software Engineer (intern)
+    org: VERMEG
+    what: Spring Boot + React service that tracks changes on a large repo's main branch through the GitLab API, replacing manual review of deliveries.
+  - when: 2022
+    role: Software Engineer (intern)
+    org: Onetech Business Solutions
+    what: GitLab CI pipeline for a Spring Boot microservices app and its deployment to Kubernetes.
+
+community:
+  - when: 2024 – now
+    role: Member
+    org: PwnSec CTF
+    what: CTF team.
+    # member card served by pwnsec.team, linked to the member page
+    card: { url: "https://pwnsec.team/members/chxmxii/", img: "https://pwnsec.team/og/members/chxmxii.png", alt: "chxmxii, a proud member of PwnSec" }
+  - when: 2022 – 2023
+    role: Technical staff, founding team
+    org: Securinets Tekup
+    what: Set up and ran the infrastructure for the club's CTF competitions, and looked after its media and website.
+
+# from credly.com/users/mouhib-chamsi; training: true = course badge, not an exam
+certs:
+  - scope: Kubernetes & cloud native
+    items:
+      - { name: Certified Kubernetes Administrator, short: CKA, issuer: The Linux Foundation, year: 2024, img: cka.png, url: "https://www.credly.com/badges/84d03bab-2c87-469f-8960-93ef8696bae4", notes: "https://chxmxii.github.io/cka/cka.html" }
+      - { name: Red Hat Certified Developer in Cloud-native Applications, short: RHCSC, issuer: Red Hat, year: 2023, img: rh-cloudnative-dev.png, url: "https://www.credly.com/badges/5e5a53e1-1e40-4515-8adf-6140b4ccf303", notes: "https://chxmxii.github.io/rhccs/rhccs.html" }
+      - { name: "OpenShift Administration III: Scaling Deployments (DO380)", short: DO380, issuer: Red Hat, year: 2025, img: do380.png, url: "https://www.credly.com/badges/7abe9d79-1e0c-4e3d-b7b7-969ab2352d0e", training: true }
+  - scope: Security
+    items:
+      - { name: Certified Kubernetes Security Specialist, short: CKS, issuer: The Linux Foundation, year: 2024, img: cks.png, url: "https://www.credly.com/badges/fce73000-48ff-4ebd-8c67-2bd4b8c122e4" }
+      - { name: eLearnSecurity Junior Penetration Tester, short: eJPT, issuer: INE Security, year: 2022, img: ejpt.png }
+  - scope: Cloud
+    items:
+      - { name: AWS Certified Solutions Architect – Associate, short: AWS SAA, issuer: Amazon Web Services, year: 2023, img: aws-saa.png, url: "https://www.credly.com/badges/8488cf19-d3d2-4cdd-84f6-94edc5e08545" }
+      - { name: AWS Certified Cloud Practitioner, short: AWS CCP, issuer: Amazon Web Services, year: 2022, img: aws-ccp.png, url: "https://www.credly.com/badges/5d43d797-e237-4db5-9ce1-aa76dbea90d1" }
+      - { name: AWS Academy Graduate – Cloud Architecting, short: AWS Academy, issuer: Amazon Web Services, year: 2023, img: aws-academy-arch.png, url: "https://www.credly.com/badges/bd4a8f0d-c69b-4e5a-9cc1-416fc596057e", training: true }
+      - { name: AWS Academy Graduate – Cloud Foundations, short: AWS Academy, issuer: Amazon Web Services, year: 2022, img: aws-academy-found.png, url: "https://www.credly.com/badges/eaf547fb-393a-4956-9dd1-42144d04f719", training: true }
+  - scope: Linux & automation
+    items:
+      - { name: Red Hat Certified Engineer in Enterprise Linux, short: RHCE, issuer: Red Hat, year: 2023, img: rhce.png, url: "https://www.credly.com/badges/0ef87ef3-fb05-4c54-9b2c-0c386f3629bc", notes: "https://chxmxii.github.io/rhce/main.html" }
+      - { name: Red Hat Certified Engineer in Ansible, short: RHCE Ansible, issuer: Red Hat, year: 2023, img: rh-ansible-eng.png, url: "https://www.credly.com/badges/8609d9b4-e358-4e44-8233-d14d59cc34c7" }
+      - { name: Red Hat Certified Advanced System Administrator in Ansible, short: RHCASA Ansible, issuer: Red Hat, year: 2023, img: rh-ansible-adv.png, url: "https://www.credly.com/badges/5f4f893a-8bd9-4e4a-8713-b06cb1e0eb67" }
+      - { name: Red Hat Certified System Administrator, short: RHCSA, issuer: Red Hat, year: 2022, img: rhcsa.png, url: "https://www.credly.com/badges/e00d9866-05d4-49f6-a8e6-176abf89bd54", notes: "https://chxmxii.gitbook.io/rhcsa/" }
+  - scope: Service management
+    items:
+      - { name: ITIL 4 Foundation, short: ITIL 4, issuer: PeopleCert, year: 2025 }
+
+stack: [Kubernetes, OpenShift, Go, AWS, Azure, Terraform, Ansible, ArgoCD, Helm, Prometheus, Linux, Podman, GitLab CI, Kyverno, Python]
+
+education:
+  - { degree: "Engineer's degree, Computer Software Engineering (highest honours)", school: TEK-UP University of Digital Sciences, where: "Tunis, TN", when: 2019 – 2024 }

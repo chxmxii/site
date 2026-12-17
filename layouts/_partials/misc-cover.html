@@ -1,0 +1,4 @@
+{{- with resources.Get (printf "img/misc/%s" .img) -}}
+{{- $i := cond $.wide (.Fill "460x215 Center webp q82") (.Fill "300x450 Center webp q82") -}}
+<img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ $.alt }}" loading="lazy">
+{{- end -}}

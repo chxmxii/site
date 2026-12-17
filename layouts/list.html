@@ -1,0 +1,24 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ if eq .Kind "term" }}#{{ .Data.Term }}{{ else if eq .Kind "taxonomy" }}tags{{ else }}blog{{ end }}</h1>
+  {{ if eq .Kind "section" }}<p class="meta">notes on kubernetes, cloud infrastructure, security and the tools i build. <a href="{{ "posts/index.xml" | relURL }}">rss</a> · <a href="{{ "tags/" | relURL }}">tags</a></p>{{ end }}
+</header>
+{{ if eq .Kind "taxonomy" }}
+<ul class="tags">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">#{{ .Data.Term }}</a> <small>{{ len .Pages }}</small></li>{{ end }}</ul>
+{{ else }}
+{{ $pager := .Paginate .Pages }}
+<ul class="posts">{{ range $i, $_ := $pager.Pages }}
+  <li style="--n: {{ $i }}"><a href="{{ .RelPermalink }}">
+    <span class="post-title">{{ .Title }}</span>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    <span class="summary">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}</span>
+  </a>{{ with .Params.tags }}<p class="post-tags">{{ range . }}<a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">#{{ . }}</a>{{ end }}</p>{{ end }}</li>{{ else }}<li>no posts yet.</li>{{ end }}
+</ul>
+{{ if gt $pager.TotalPages 1 }}<nav class="pager" aria-label="pages">
+  {{ with $pager.Prev }}<a href="{{ .URL }}" rel="prev">← newer</a>{{ else }}<span></span>{{ end }}
+  <span>{{ $pager.PageNumber }} / {{ $pager.TotalPages }}</span>
+  {{ with $pager.Next }}<a href="{{ .URL }}" rel="next">older →</a>{{ else }}<span></span>{{ end }}
+</nav>{{ end }}
+{{ end }}
+{{ if ne .Kind "section" }}<a class="back" href="{{ "posts/" | relURL }}">← back</a>{{ else }}<a class="back" href="{{ "/" | relURL }}">← back</a>{{ end }}
+{{ end }}

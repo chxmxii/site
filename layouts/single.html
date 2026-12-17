@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="post">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read{{ with .Params.tags }} · {{ range $i, $t := . }}{{ if $i }} {{ end }}<a href="{{ printf "tags/%s/" ($t | urlize) | relURL }}">#{{ $t }}</a>{{ end }}{{ end }}</p>
+  </header>
+  {{ if and .Params.toc (gt (len .TableOfContents) 40) }}<details class="toc"><summary>contents</summary>{{ .TableOfContents }}</details>{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  <footer class="post-nav">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>newer</small>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><small>older</small>{{ .Title }}</a>{{ end }}
+  </footer>
+  <a class="back" href="{{ "posts/" | relURL }}">← back</a>
+</article>
+{{ end }}

@@ -1,0 +1,16 @@
+baseURL = "https://chxmxii.github.io/"
+locale = "en"
+title = "Mouhib Chamsi"
+
+[params]
+  description = "Mouhib Chamsi: DevOps / platform engineer from Tunis. Kubernetes, cloud security, Go tooling, CTFs."
+
+[markup.highlight]
+  noClasses = false
+
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[pagination]
+  pagerSize = 8

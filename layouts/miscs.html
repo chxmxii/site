@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{ $m := hugo.Data.misc }}
+<header class="page-head">
+  <h1>miscs</h1>
+  <p class="meta">{{ .Description }}</p>
+</header>
+
+<section class="misc">
+  <h2 class="misc-h">music</h2>
+  <p class="misc-note">I make music as NV. Here it is on Spotify.</p>
+  {{ with $m.spotify_artist }}<iframe class="spotify" title="NV on Spotify" src="https://open.spotify.com/embed/artist/{{ . }}?utm_source=generator&theme=0" height="352" loading="lazy"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>{{ end }}
+  {{ with $m.music_links }}<p class="misc-links">{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ .url }}">{{ .name }} ↗</a>{{ end }}</p>{{ end }}
+</section>
+
+{{ with $m.movies }}<section class="misc">
+  <h2 class="misc-h">movies</h2>
+  <ul class="covers">{{ range . }}<li>{{ partial "misc-cover.html" (dict "img" .img "alt" .title) }}<b>{{ .title }}</b>{{ with .year }}<small>{{ . }}</small>{{ end }}</li>{{ end }}</ul>
+</section>{{ end }}
+
+{{ with $m.books }}<section class="misc">
+  <h2 class="misc-h">books</h2>
+  <ul class="covers">{{ range . }}<li>{{ partial "misc-cover.html" (dict "img" .img "alt" .title) }}<b>{{ .title }}</b><small>{{ .author }}</small></li>{{ end }}</ul>
+</section>{{ end }}
+
+{{ with $m.games }}<section class="misc">
+  <h2 class="misc-h">games</h2>
+  <ul class="covers wide">{{ range . }}<li>{{ partial "misc-cover.html" (dict "img" .img "alt" .title "wide" true) }}<b>{{ .title }}</b></li>{{ end }}</ul>
+</section>{{ end }}
+
+<a class="back" href="{{ "/" | relURL }}">← back</a>
+{{ end }}

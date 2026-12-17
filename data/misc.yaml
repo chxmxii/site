@@ -1,0 +1,22 @@
+# content for /miscs/ (layouts/miscs.html). Covers live in assets/img/misc/.
+# Spotify artist embedded as a player; links shown under it
+spotify_artist: 14KuzLPV2nlreceeJmq9Js
+music_links:
+  - { name: SoundCloud, url: "https://soundcloud.com/itsnvmusic" }
+  - { name: YouTube, url: "https://www.youtube.com/@enve162" }
+# movies section stays hidden until this list has entries, e.g.
+#   - { title: Interstellar, year: 2014, img: interstellar.jpg }
+movies: []
+books:
+  - { title: The Phoenix Project, author: "Gene Kim, Kevin Behr, George Spafford", img: phoenix-project.jpg }
+  - { title: The DevOps Handbook, author: "Gene Kim, Jez Humble, Patrick Debois, John Willis", img: devops-handbook.jpg }
+  - { title: Rich Dad Poor Dad, author: Robert Kiyosaki, img: rich-dad-poor-dad.jpg }
+  - { title: The Hobbit, author: J.R.R. Tolkien, img: the-hobbit.jpg }
+games:
+  - { title: Counter-Strike 2, img: cs2.jpg }
+  - { title: Battlefield 6, img: battlefield-6.jpg }
+  - { title: Red Dead Redemption 2, img: rdr2.jpg }
+  - { title: GTA (the whole series), img: gta.jpg }
+  - { title: Hogwarts Legacy, img: hogwarts-legacy.jpg }
+  - { title: FIFA, img: fifa.jpg }
+  - { title: Mafia, img: mafia.jpg }

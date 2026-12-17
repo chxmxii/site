@@ -1,0 +1,109 @@
+{{ define "main" }}
+{{ $me := hugo.Data.me }}
+{{ $n := len $me.projects }}
+<div class="cine">
+  <section class="c-intro">
+    <h1 class="c-name" aria-label="{{ $me.name }}">{{ range $i, $c := split $me.name "" }}<span style="--i: {{ $i }}" aria-hidden="true">{{ $c }}</span>{{ end }}</h1>
+    <p class="c-role">{{ $me.role }}</p>
+    <p class="c-cue" aria-hidden="true"><span></span>Scroll</p>
+  </section>
+
+  <section class="c-sec c-about">
+    <h2 class="c-label">About me</h2>
+    <p class="fade">{{ $me.about }}</p>
+  </section>
+
+  <section class="c-sec c-do">
+    <h2 class="c-label">What I do</h2>
+    <ul>{{ range $i, $d := $me.do }}<li class="fade" style="--i: {{ $i }}"><h3>{{ .what }}</h3><p>{{ .how }}</p></li>{{ end }}</ul>
+  </section>
+
+  <section class="c-sec c-projhead"><h2 class="c-label">Projects</h2><p class="fade">Open-source tools I've written.</p></section>
+  {{ range $i, $p := $me.projects }}
+  <section class="scene c-proj{{ if .img }} has-img{{ end }}{{ if .logo }} is-logo{{ end }}{{ if modBool $i 2 }}{{ else }} flip{{ end }}"><div class="stick">
+    <span class="c-idx">{{ printf "%02d" (add $i 1) }} <i>/ {{ printf "%02d" $n }}</i></span>
+    <h2 class="c-pname">{{ .name }}</h2>
+    {{ with .img }}{{ $w := (resources.Get (printf "img/%s" .)).Resize "1600x webp q82" }}
+    <a class="c-shot{{ if $p.logo }} c-logo{{ end }}" href="{{ $p.site | default $p.url }}" aria-label="Open {{ $p.name }}{{ if $p.site }} website{{ else }} on GitHub{{ end }}">{{ with $p.vid }}<video poster="{{ $w.RelPermalink }}" muted loop playsinline preload="none"><source src="{{ printf "video/%s.webm" . | relURL }}" type="video/webm"><source src="{{ printf "video/%s.mp4" . | relURL }}" type="video/mp4"></video>{{ else }}<img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt="" loading="lazy">{{ end }}<span class="c-open">{{ if $p.site }}visit site{{ else }}view on github{{ end }} ↗</span></a>{{ end }}
+    <div class="c-meta"><div>{{ if .img }}<h3>{{ .name }}</h3>{{ end }}<p>{{ .what }}</p></div><span class="c-go">{{ with .site }}<a href="{{ . }}">Visit site ↗</a>{{ end }}<a href="{{ .url }}">GitHub ↗</a></span><span>{{ .lang }}</span></div>
+  </div></section>
+  {{ end }}
+
+  <section class="c-sec c-work">
+    <h2 class="c-label">Experience</h2>
+    <ol class="c-timeline">{{ range $i, $w := $me.work }}
+      <li class="fade" style="--i: {{ $i }}"><span class="c-year">{{ .when }}</span><div><h3>{{ .role }}</h3><p class="c-org">{{ .org }}</p><p>{{ .what }}</p></div></li>{{ end }}
+    </ol>
+  </section>
+
+  <section class="c-sec c-edu">
+    <h2 class="c-label">Education</h2>
+    {{ range $me.education }}<div class="fade"><span class="c-year">{{ .when }}</span><div><h3>{{ .degree }}</h3><p class="c-org">{{ .school }} · {{ .where }}</p></div></div>{{ end }}
+  </section>
+
+  {{ with $me.community }}<section class="c-sec c-edu c-community">
+    <h2 class="c-label">Community</h2>
+    {{ range . }}<div class="fade"><span class="c-year">{{ .when }}</span><div><h3>{{ .org }}</h3><p class="c-org">{{ .role }}</p><p>{{ .what }}</p>{{ with .card }}<a class="member-card" href="{{ .url }}"><img src="{{ .img }}" alt="{{ .alt }}" width="600" height="315" loading="lazy"></a>{{ end }}</div></div>{{ end }}
+  </section>{{ end }}
+
+  <section class="c-sec c-certs">
+    <h2 class="c-label">Certifications</h2>
+    {{ range $me.certs }}
+    <h3 class="c-scope">{{ .scope }}</h3>
+    <ul>{{ range $i, $c := .items }}
+      <li class="fade" style="--i: {{ $i }}"><a {{ with .url }}href="{{ . }}"{{ end }} title="{{ .name }}">
+        {{ with .img }}{{ with resources.Get (printf "img/certs/%s" .) }}{{ with .Resize "200x webp q85" }}<img src="{{ .RelPermalink }}" width="100" height="100" alt="" loading="lazy">{{ end }}{{ end }}{{ else }}<span class="c-badge">{{ .short }}</span>{{ end }}
+        <span><b>{{ .short }}</b><small>{{ .name }}</small><small>{{ .issuer }} · {{ .year }}{{ if .training }} · course{{ end }}</small></span></a>{{ with .notes }}<a class="c-notes" href="{{ . }}">notes ↗</a>{{ end }}</li>{{ end }}
+    </ul>
+    {{ end }}
+  </section>
+
+  <section class="scene c-outro"><div class="stick">
+    <a class="c-big" href="mailto:{{ $me.email }}">Get in touch</a>
+    <p class="c-links"><a href="mailto:{{ $me.email }}">{{ $me.email }}</a>{{ with $me.pgp }}<a href="{{ "pgp.asc" | relURL }}" title="{{ . }}">PGP key</a>{{ end }}{{ range $me.links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
+  </div></section>
+</div>
+
+<div class="text">
+<header class="me">
+  <div><h1>{{ $me.name }}</h1><p class="updated">Updated {{ now.Format "January 2, 2006" }}</p></div>
+  {{ with $me.photo }}{{ with resources.Get (printf "img/%s" .) }}{{ with .Fill "128x128 Center webp q85" }}<img src="{{ .RelPermalink }}" width="64" height="64" alt="{{ $me.name }}">{{ end }}{{ end }}{{ end }}
+</header>
+<p>{{ $me.about }}</p>
+<p>{{ range $i, $l := $me.links }}{{ if $i }} · {{ end }}<a href="{{ .url }}">{{ .name }}</a>{{ end }} · <a href="mailto:{{ $me.email }}">{{ $me.email }}</a>{{ with $me.pgp }} · <a href="{{ "pgp.asc" | relURL }}">pgp</a></p>
+<p class="pgp">{{ range $i, $c := split (replace . " " "") "" }}{{ if and $i (eq (mod $i 4) 0) }} {{ end }}{{ $c }}{{ end }}{{ else }}</p>{{ end }}
+
+<h2>What I do</h2>
+<ul>{{ range $me.do }}<li><b>{{ .what }}:</b> {{ .how }}</li>{{ end }}</ul>
+
+<h2>Projects</h2>
+<ul>{{ range $me.projects }}
+  <li><a class="hl" href="{{ .url }}">{{ .name }}</a>: {{ .what }}{{ with .site }} (<a class="hl" href="{{ . }}">site</a>){{ end }}</li>{{ end }}
+</ul>
+
+<h2 class="label">Experience</h2>
+<ol class="timeline">{{ range $me.work }}
+  <li><div class="tl-meta">{{ .when }}</div><div><div class="tl-title">{{ .org }}</div><div class="tl-role">{{ .role }}</div><p>{{ .what }}</p></div></li>{{ end }}
+</ol>
+
+<h2 class="label">Education</h2>
+<ol class="timeline">{{ range $me.education }}
+  <li><div class="tl-meta">{{ .when }}</div><div><div class="tl-title">{{ .school }}</div><div class="tl-role">{{ .degree }} · {{ .where }}</div></div></li>{{ end }}
+</ol>
+
+{{ with $me.community }}<h2 class="label">Community</h2>
+<ol class="timeline">{{ range . }}
+  <li><div class="tl-meta">{{ .when }}</div><div><div class="tl-title">{{ .org }}</div><div class="tl-role">{{ .role }}</div><p>{{ .what }}</p>{{ with .card }}<a class="member-card" href="{{ .url }}"><img src="{{ .img }}" alt="{{ .alt }}" width="600" height="315" loading="lazy"></a>{{ end }}</div></li>{{ end }}
+</ol>{{ end }}
+
+<h2>Certifications</h2>
+{{ range $me.certs }}<p><b>{{ .scope }}:</b> {{ range $i, $c := .items }}{{ if $i }}, {{ end }}{{ if .url }}<a class="hl" href="{{ .url }}">{{ .short }}</a>{{ else }}<b class="nb">{{ .short }}</b>{{ end }} ({{ .year }}{{ if .training }}, course{{ end }}{{ with .notes }}, <a href="{{ . }}">notes</a>{{ end }}){{ end }}</p>
+{{ end }}
+{{ with where site.RegularPages "Section" "posts" }}
+<h2>Writing</h2>
+<ul>{{ range . }}<li>{{ .Date.Format "2006-01-02" }}: <a class="hl" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+{{ end }}
+{{ with $me.cv }}<a class="cv-hands" href="{{ . | relURL }}"><svg viewBox="-1 -1 262 98" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" aria-hidden="true"><path d="M258 17h0M259 17h0M256 18h0M257 18h0M47 19h0M48 19h0M49 19h0M50 19h0M51 19h0M52 19h0M53 19h0M54 19h0M55 19h0M56 19h0M57 19h0M58 19h0M59 19h0M60 19h0M61 19h0M62 19h0M63 19h0M64 19h0M65 19h0M254 19h0M255 19h0M46 20h0M66 20h0M67 20h0M68 20h0M69 20h0M250 20h0M251 20h0M252 20h0M253 20h0M43 21h0M44 21h0M45 21h0M70 21h0M71 21h0M72 21h0M73 21h0M249 21h0M42 22h0M74 22h0M75 22h0M76 22h0M77 22h0M78 22h0M79 22h0M80 22h0M247 22h0M248 22h0M38 23h0M39 23h0M40 23h0M41 23h0M45 23h0M81 23h0M82 23h0M83 23h0M84 23h0M85 23h0M86 23h0M87 23h0M88 23h0M89 23h0M90 23h0M91 23h0M92 23h0M244 23h0M245 23h0M246 23h0M36 24h0M37 24h0M44 24h0M46 24h0M93 24h0M94 24h0M95 24h0M96 24h0M242 24h0M243 24h0M34 25h0M35 25h0M45 25h0M97 25h0M239 25h0M240 25h0M241 25h0M30 26h0M31 26h0M32 26h0M33 26h0M98 26h0M228 26h0M229 26h0M230 26h0M231 26h0M232 26h0M233 26h0M234 26h0M235 26h0M236 26h0M237 26h0M238 26h0M29 27h0M99 27h0M225 27h0M226 27h0M227 27h0M29 28h0M100 28h0M221 28h0M222 28h0M223 28h0M224 28h0M29 29h0M101 29h0M219 29h0M220 29h0M28 30h0M102 30h0M103 30h0M209 30h0M210 30h0M211 30h0M212 30h0M216 30h0M217 30h0M218 30h0M28 31h0M104 31h0M105 31h0M106 31h0M207 31h0M208 31h0M213 31h0M214 31h0M215 31h0M27 32h0M103 32h0M104 32h0M107 32h0M108 32h0M109 32h0M110 32h0M206 32h0M13 33h0M14 33h0M15 33h0M16 33h0M17 33h0M23 33h0M24 33h0M25 33h0M26 33h0M107 33h0M108 33h0M109 33h0M111 33h0M200 33h0M201 33h0M202 33h0M203 33h0M204 33h0M205 33h0M12 34h0M17 34h0M22 34h0M109 34h0M110 34h0M111 34h0M112 34h0M113 34h0M114 34h0M192 34h0M193 34h0M194 34h0M195 34h0M196 34h0M197 34h0M198 34h0M199 34h0M10 35h0M11 35h0M18 35h0M19 35h0M20 35h0M21 35h0M111 35h0M112 35h0M113 35h0M115 35h0M188 35h0M189 35h0M190 35h0M191 35h0M8 36h0M9 36h0M55 36h0M116 36h0M117 36h0M185 36h0M186 36h0M187 36h0M6 37h0M7 37h0M55 37h0M56 37h0M116 37h0M117 37h0M118 37h0M119 37h0M183 37h0M184 37h0M0 38h0M1 38h0M2 38h0M3 38h0M4 38h0M5 38h0M55 38h0M56 38h0M117 38h0M118 38h0M119 38h0M180 38h0M181 38h0M182 38h0M54 39h0M55 39h0M56 39h0M117 39h0M118 39h0M119 39h0M120 39h0M178 39h0M179 39h0M54 40h0M55 40h0M56 40h0M83 40h0M91 40h0M92 40h0M119 40h0M121 40h0M175 40h0M176 40h0M177 40h0M53 41h0M54 41h0M55 41h0M56 41h0M57 41h0M82 41h0M83 41h0M89 41h0M90 41h0M102 41h0M103 41h0M120 41h0M121 41h0M170 41h0M171 41h0M172 41h0M173 41h0M174 41h0M52 42h0M53 42h0M54 42h0M55 42h0M56 42h0M57 42h0M58 42h0M82 42h0M83 42h0M84 42h0M85 42h0M87 42h0M88 42h0M89 42h0M95 42h0M96 42h0M103 42h0M104 42h0M105 42h0M121 42h0M122 42h0M151 42h0M152 42h0M153 42h0M154 42h0M155 42h0M156 42h0M157 42h0M158 42h0M159 42h0M160 42h0M161 42h0M165 42h0M166 42h0M167 42h0M168 42h0M169 42h0M259 42h0M50 43h0M51 43h0M53 43h0M54 43h0M55 43h0M59 43h0M83 43h0M85 43h0M86 43h0M87 43h0M88 43h0M89 43h0M107 43h0M108 43h0M110 43h0M111 43h0M112 43h0M123 43h0M147 43h0M148 43h0M149 43h0M150 43h0M162 43h0M163 43h0M164 43h0M258 43h0M259 43h0M48 44h0M49 44h0M50 44h0M52 44h0M59 44h0M85 44h0M86 44h0M87 44h0M88 44h0M89 44h0M111 44h0M112 44h0M124 44h0M145 44h0M146 44h0M206 44h0M257 44h0M258 44h0M47 45h0M48 45h0M50 45h0M51 45h0M60 45h0M85 45h0M86 45h0M87 45h0M123 45h0M124 45h0M142 45h0M143 45h0M144 45h0M204 45h0M205 45h0M206 45h0M256 45h0M257 45h0M46 46h0M47 46h0M49 46h0M60 46h0M85 46h0M86 46h0M87 46h0M93 46h0M113 46h0M114 46h0M124 46h0M125 46h0M139 46h0M140 46h0M141 46h0M204 46h0M205 46h0M206 46h0M207 46h0M255 46h0M256 46h0M48 47h0M61 47h0M62 47h0M86 47h0M87 47h0M88 47h0M93 47h0M114 47h0M115 47h0M125 47h0M126 47h0M135 47h0M136 47h0M137 47h0M138 47h0M204 47h0M205 47h0M206 47h0M207 47h0M208 47h0M255 47h0M256 47h0M43 48h0M44 48h0M47 48h0M63 48h0M66 48h0M87 48h0M88 48h0M89 48h0M93 48h0M94 48h0M115 48h0M125 48h0M126 48h0M133 48h0M134 48h0M179 48h0M180 48h0M204 48h0M205 48h0M206 48h0M207 48h0M208 48h0M209 48h0M253 48h0M254 48h0M255 48h0M42 49h0M43 49h0M44 49h0M46 49h0M64 49h0M65 49h0M88 49h0M89 49h0M90 49h0M94 49h0M102 49h0M115 49h0M116 49h0M125 49h0M127 49h0M133 49h0M175 49h0M176 49h0M177 49h0M178 49h0M179 49h0M203 49h0M204 49h0M205 49h0M206 49h0M207 49h0M208 49h0M209 49h0M253 49h0M254 49h0M41 50h0M42 50h0M43 50h0M44 50h0M45 50h0M66 50h0M67 50h0M70 50h0M71 50h0M72 50h0M73 50h0M90 50h0M91 50h0M92 50h0M94 50h0M103 50h0M115 50h0M116 50h0M126 50h0M128 50h0M133 50h0M151 50h0M152 50h0M153 50h0M154 50h0M155 50h0M156 50h0M157 50h0M158 50h0M176 50h0M177 50h0M178 50h0M203 50h0M204 50h0M205 50h0M206 50h0M207 50h0M252 50h0M253 50h0M254 50h0M37 51h0M38 51h0M41 51h0M42 51h0M43 51h0M68 51h0M69 51h0M70 51h0M71 51h0M72 51h0M73 51h0M74 51h0M75 51h0M92 51h0M93 51h0M94 51h0M95 51h0M96 51h0M102 51h0M119 51h0M128 51h0M133 51h0M145 51h0M146 51h0M148 51h0M149 51h0M150 51h0M151 51h0M152 51h0M153 51h0M154 51h0M155 51h0M156 51h0M157 51h0M158 51h0M159 51h0M160 51h0M161 51h0M162 51h0M163 51h0M164 51h0M176 51h0M177 51h0M202 51h0M203 51h0M204 51h0M205 51h0M226 51h0M251 51h0M252 51h0M253 51h0M254 51h0M37 52h0M38 52h0M39 52h0M40 52h0M41 52h0M43 52h0M76 52h0M77 52h0M95 52h0M96 52h0M101 52h0M103 52h0M116 52h0M118 52h0M120 52h0M129 52h0M134 52h0M135 52h0M137 52h0M143 52h0M144 52h0M145 52h0M146 52h0M147 52h0M148 52h0M149 52h0M150 52h0M159 52h0M160 52h0M161 52h0M162 52h0M163 52h0M164 52h0M203 52h0M204 52h0M219 52h0M225 52h0M226 52h0M227 52h0M251 52h0M252 52h0M253 52h0M254 52h0M37 53h0M38 53h0M39 53h0M40 53h0M42 53h0M78 53h0M79 53h0M80 53h0M101 53h0M104 53h0M115 53h0M116 53h0M118 53h0M121 53h0M129 53h0M136 53h0M137 53h0M138 53h0M139 53h0M140 53h0M141 53h0M142 53h0M143 53h0M144 53h0M165 53h0M166 53h0M217 53h0M218 53h0M219 53h0M220 53h0M221 53h0M225 53h0M226 53h0M251 53h0M252 53h0M253 53h0M258 53h0M36 54h0M37 54h0M38 54h0M39 54h0M40 54h0M41 54h0M42 54h0M81 54h0M82 54h0M83 54h0M101 54h0M105 54h0M115 54h0M116 54h0M118 54h0M122 54h0M129 54h0M130 54h0M167 54h0M168 54h0M169 54h0M174 54h0M175 54h0M215 54h0M216 54h0M217 54h0M218 54h0M224 54h0M251 54h0M252 54h0M253 54h0M256 54h0M257 54h0M258 54h0M259 54h0M36 55h0M37 55h0M38 55h0M39 55h0M40 55h0M84 55h0M101 55h0M106 55h0M115 55h0M119 55h0M122 55h0M123 55h0M124 55h0M129 55h0M130 55h0M168 55h0M213 55h0M214 55h0M215 55h0M216 55h0M217 55h0M218 55h0M219 55h0M220 55h0M221 55h0M222 55h0M251 55h0M252 55h0M253 55h0M254 55h0M255 55h0M256 55h0M257 55h0M258 55h0M259 55h0M35 56h0M36 56h0M37 56h0M38 56h0M39 56h0M85 56h0M101 56h0M106 56h0M119 56h0M125 56h0M126 56h0M127 56h0M128 56h0M129 56h0M167 56h0M210 56h0M211 56h0M212 56h0M213 56h0M214 56h0M215 56h0M216 56h0M217 56h0M218 56h0M220 56h0M221 56h0M222 56h0M223 56h0M224 56h0M225 56h0M226 56h0M227 56h0M250 56h0M251 56h0M252 56h0M253 56h0M254 56h0M255 56h0M256 56h0M257 56h0M258 56h0M259 56h0M35 57h0M36 57h0M37 57h0M39 57h0M86 57h0M87 57h0M102 57h0M107 57h0M111 57h0M119 57h0M167 57h0M210 57h0M211 57h0M212 57h0M213 57h0M214 57h0M215 57h0M219 57h0M220 57h0M221 57h0M222 57h0M223 57h0M224 57h0M225 57h0M226 57h0M227 57h0M228 57h0M229 57h0M235 57h0M250 57h0M251 57h0M252 57h0M254 57h0M255 57h0M256 57h0M257 57h0M258 57h0M259 57h0M33 58h0M34 58h0M35 58h0M36 58h0M37 58h0M38 58h0M88 58h0M102 58h0M107 58h0M111 58h0M119 58h0M166 58h0M184 58h0M203 58h0M204 58h0M205 58h0M211 58h0M212 58h0M213 58h0M214 58h0M226 58h0M227 58h0M228 58h0M229 58h0M230 58h0M233 58h0M234 58h0M235 58h0M236 58h0M240 58h0M241 58h0M249 58h0M250 58h0M251 58h0M252 58h0M253 58h0M254 58h0M255 58h0M256 58h0M257 58h0M258 58h0M259 58h0M33 59h0M34 59h0M35 59h0M36 59h0M89 59h0M103 59h0M108 59h0M111 59h0M119 59h0M164 59h0M165 59h0M182 59h0M183 59h0M184 59h0M185 59h0M201 59h0M202 59h0M203 59h0M204 59h0M205 59h0M206 59h0M209 59h0M210 59h0M211 59h0M212 59h0M213 59h0M230 59h0M231 59h0M232 59h0M233 59h0M234 59h0M235 59h0M236 59h0M241 59h0M248 59h0M249 59h0M250 59h0M251 59h0M252 59h0M253 59h0M254 59h0M255 59h0M257 59h0M258 59h0M259 59h0M29 60h0M30 60h0M32 60h0M33 60h0M35 60h0M90 60h0M103 60h0M109 60h0M118 60h0M119 60h0M163 60h0M180 60h0M181 60h0M182 60h0M183 60h0M184 60h0M185 60h0M186 60h0M187 60h0M196 60h0M197 60h0M198 60h0M199 60h0M200 60h0M201 60h0M202 60h0M203 60h0M204 60h0M205 60h0M206 60h0M207 60h0M208 60h0M209 60h0M210 60h0M211 60h0M236 60h0M237 60h0M238 60h0M239 60h0M240 60h0M241 60h0M242 60h0M243 60h0M244 60h0M245 60h0M246 60h0M248 60h0M249 60h0M250 60h0M251 60h0M252 60h0M253 60h0M254 60h0M255 60h0M256 60h0M29 61h0M30 61h0M31 61h0M32 61h0M34 61h0M91 61h0M104 61h0M109 61h0M118 61h0M119 61h0M162 61h0M179 61h0M180 61h0M181 61h0M186 61h0M187 61h0M188 61h0M189 61h0M190 61h0M191 61h0M192 61h0M193 61h0M194 61h0M195 61h0M196 61h0M197 61h0M198 61h0M199 61h0M200 61h0M201 61h0M202 61h0M203 61h0M204 61h0M205 61h0M206 61h0M207 61h0M208 61h0M209 61h0M210 61h0M247 61h0M28 62h0M29 62h0M30 62h0M31 62h0M32 62h0M33 62h0M91 62h0M104 62h0M109 62h0M110 62h0M112 62h0M113 62h0M120 62h0M159 62h0M160 62h0M161 62h0M176 62h0M177 62h0M178 62h0M179 62h0M187 62h0M188 62h0M192 62h0M193 62h0M194 62h0M195 62h0M196 62h0M197 62h0M198 62h0M199 62h0M200 62h0M201 62h0M202 62h0M203 62h0M204 62h0M205 62h0M206 62h0M207 62h0M208 62h0M247 62h0M27 63h0M28 63h0M29 63h0M31 63h0M91 63h0M104 63h0M109 63h0M112 63h0M113 63h0M120 63h0M158 63h0M175 63h0M176 63h0M177 63h0M178 63h0M188 63h0M193 63h0M194 63h0M195 63h0M196 63h0M197 63h0M198 63h0M199 63h0M200 63h0M201 63h0M202 63h0M203 63h0M204 63h0M205 63h0M206 63h0M207 63h0M26 64h0M27 64h0M28 64h0M30 64h0M91 64h0M102 64h0M103 64h0M110 64h0M120 64h0M158 64h0M174 64h0M175 64h0M178 64h0M179 64h0M197 64h0M198 64h0M199 64h0M200 64h0M201 64h0M202 64h0M203 64h0M204 64h0M205 64h0M206 64h0M25 65h0M26 65h0M27 65h0M28 65h0M29 65h0M91 65h0M97 65h0M98 65h0M101 65h0M102 65h0M110 65h0M120 65h0M158 65h0M173 65h0M174 65h0M179 65h0M180 65h0M200 65h0M201 65h0M202 65h0M203 65h0M204 65h0M205 65h0M20 66h0M21 66h0M22 66h0M23 66h0M24 66h0M25 66h0M27 66h0M91 66h0M96 66h0M99 66h0M100 66h0M110 66h0M115 66h0M116 66h0M117 66h0M120 66h0M158 66h0M172 66h0M173 66h0M179 66h0M180 66h0M181 66h0M201 66h0M202 66h0M203 66h0M204 66h0M20 67h0M21 67h0M22 67h0M23 67h0M24 67h0M25 67h0M26 67h0M92 67h0M93 67h0M94 67h0M95 67h0M111 67h0M112 67h0M113 67h0M114 67h0M118 67h0M119 67h0M120 67h0M158 67h0M171 67h0M172 67h0M178 67h0M179 67h0M180 67h0M181 67h0M182 67h0M183 67h0M199 67h0M200 67h0M201 67h0M202 67h0M203 67h0M18 68h0M19 68h0M20 68h0M21 68h0M22 68h0M23 68h0M24 68h0M159 68h0M169 68h0M170 68h0M171 68h0M178 68h0M179 68h0M180 68h0M182 68h0M183 68h0M184 68h0M185 68h0M186 68h0M193 68h0M198 68h0M199 68h0M200 68h0M18 69h0M19 69h0M20 69h0M21 69h0M22 69h0M160 69h0M166 69h0M167 69h0M168 69h0M169 69h0M170 69h0M178 69h0M179 69h0M186 69h0M187 69h0M188 69h0M190 69h0M191 69h0M192 69h0M193 69h0M194 69h0M195 69h0M196 69h0M197 69h0M198 69h0M16 70h0M17 70h0M18 70h0M19 70h0M20 70h0M161 70h0M168 70h0M169 70h0M177 70h0M178 70h0M179 70h0M186 70h0M187 70h0M188 70h0M189 70h0M190 70h0M191 70h0M192 70h0M193 70h0M194 70h0M195 70h0M196 70h0M15 71h0M16 71h0M17 71h0M18 71h0M161 71h0M168 71h0M174 71h0M175 71h0M176 71h0M177 71h0M178 71h0M179 71h0M187 71h0M188 71h0M189 71h0M190 71h0M16 72h0M161 72h0M168 72h0M174 72h0M175 72h0M176 72h0M177 72h0M178 72h0M180 72h0M186 72h0M187 72h0M188 72h0M189 72h0M10 73h0M11 73h0M12 73h0M14 73h0M15 73h0M161 73h0M168 73h0M175 73h0M176 73h0M178 73h0M180 73h0M185 73h0M186 73h0M187 73h0M188 73h0M9 74h0M10 74h0M11 74h0M12 74h0M13 74h0M161 74h0M168 74h0M175 74h0M176 74h0M177 74h0M179 74h0M182 74h0M183 74h0M184 74h0M185 74h0M186 74h0M187 74h0M188 74h0M8 75h0M9 75h0M10 75h0M11 75h0M161 75h0M168 75h0M175 75h0M176 75h0M179 75h0M182 75h0M183 75h0M184 75h0M185 75h0M186 75h0M187 75h0M7 76h0M8 76h0M9 76h0M10 76h0M161 76h0M168 76h0M174 76h0M175 76h0M176 76h0M179 76h0M182 76h0M183 76h0M184 76h0M185 76h0M186 76h0M187 76h0M6 77h0M9 77h0M161 77h0M165 77h0M166 77h0M167 77h0M168 77h0M174 77h0M175 77h0M176 77h0M179 77h0M182 77h0M183 77h0M184 77h0M185 77h0M186 77h0M187 77h0M8 78h0M161 78h0M167 78h0M172 78h0M173 78h0M174 78h0M176 78h0M180 78h0M185 78h0M186 78h0M187 78h0M6 79h0M7 79h0M161 79h0M167 79h0M171 79h0M172 79h0M173 79h0M174 79h0M175 79h0M180 79h0M185 79h0M186 79h0M187 79h0M2 80h0M4 80h0M5 80h0M161 80h0M167 80h0M168 80h0M173 80h0M175 80h0M180 80h0M186 80h0M187 80h0M3 81h0M161 81h0M167 81h0M168 81h0M173 81h0M174 81h0M180 81h0M186 81h0M187 81h0M1 82h0M2 82h0M162 82h0M167 82h0M168 82h0M173 82h0M174 82h0M180 82h0M186 82h0M187 82h0M0 83h0M162 83h0M167 83h0M173 83h0M174 83h0M180 83h0M186 83h0M187 83h0M162 84h0M167 84h0M168 84h0M172 84h0M173 84h0M174 84h0M181 84h0M186 84h0M162 85h0M167 85h0M168 85h0M171 85h0M172 85h0M173 85h0M182 85h0M183 85h0M184 85h0M185 85h0M162 86h0M165 86h0M166 86h0M167 86h0M171 86h0M172 86h0M163 87h0M167 87h0M168 87h0M170 87h0M171 87h0M164 88h0M165 88h0M166 88h0M169 88h0"/></svg><span>my cv</span></a>
+{{ end }}</div>
+{{ with resources.Get "graphic.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+{{ end }}

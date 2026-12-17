@@ -1,0 +1,7 @@
+{{- /* every fenced code block: a header with the language and a copy button, then the highlighted code */ -}}
+{{- $lang := .Type | default "text" -}}
+{{- $label := index (dict "console" "shell" "sh" "shell" "Dockerfile" "dockerfile" "yml" "yaml") $lang | default $lang -}}
+<figure class="code" data-lang="{{ $label }}">
+  <figcaption><span class="code-lang">{{ $label }}</span><button class="code-copy" type="button" aria-label="Copy code">copy</button></figcaption>
+  {{- transform.Highlight (strings.TrimRight "\n" .Inner) $lang .Options -}}
+</figure>

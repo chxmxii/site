@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.165.0/hugo_extended_0.165.0_linux-amd64.tar.gz | tar -xz hugo",
+  "buildCommand": "./hugo --minify --baseURL \"https://${VERCEL_PROJECT_PRODUCTION_URL:-$VERCEL_URL}/\"",
+  "outputDirectory": "public",
+  "cleanUrls": false,
+  "trailingSlash": true
+}
