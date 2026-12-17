@@ -5,5 +5,16 @@
   "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then ./hugo --minify; else ./hugo --minify --baseURL \"https://$VERCEL_URL/\"; fi",
   "outputDirectory": "public",
   "cleanUrls": false,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/pgp.asc",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ]
 }

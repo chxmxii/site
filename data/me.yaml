@@ -2,14 +2,14 @@ name: Mouhib Chamsi
 handle: chxmxii
 email: chamsii.mouhib@gmail.com
 # Proton address: when set it becomes the main contact ("Get in touch") and Gmail is listed after it
-proton: ""
+proton: "chamsii.mouhib@proton.me"
 location: Carthage, Tunis
 # photo for the text-mode header: drop the file in assets/img/ and put its name here (e.g. me.jpg); leave empty for none
 photo: ""
 # CV linked from the ascii hands at the end of text mode; put the file at static/cv.pdf
 cv: /cv.pdf
 # OpenPGP fingerprint; the public key itself lives at static/pgp.asc. Leave empty to hide
-pgp: ""
+pgp: "0CBB E1A6 E0FE 6D54 35CF 9774 92FE 385A B343 2136"
 role: Platform · Cloud · Security
 about: "I'm a cloud infrastructure engineer at Vermeg in Tunis. Before that I spent two years on the infrastructure team at ODDO BHF. Most days it's Linux, Kubernetes and OpenShift, Terraform and Ansible. When the tooling I need doesn't exist, I write it in Go."
 do:
