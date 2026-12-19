@@ -38,6 +38,13 @@ projects:
     url: https://github.com/chxmxii/a3
     site: https://chxmxii.github.io/a3/
     what: Modular, provider-agnostic cloud security assessment tool built on Steampipe. AWS and OCI.
+  - name: clawup
+    img: clawup.png
+    vid: clawup
+    lang: shell
+    url: https://github.com/chxmxii/clawup
+    site: https://chxmxii.github.io/clawup/
+    what: One command themes the whole terminal. Shell, prompt, tmux, git and Claude Code switch between 16 palettes together, with a status line where Clawd reacts to what Claude is doing. Old configs are backed up first.
   - name: kalypso
     img: kalypso.png
     vid: kalypso
