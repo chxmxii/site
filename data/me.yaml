@@ -97,15 +97,15 @@ work:
     what: Two years on the infrastructure team. Containerised applications onto Red Hat OpenShift, automated with Ansible Automation Platform and shell, and worked with Azure and Kubernetes.
   - when: 2023 – 2024
     role: DevOps / Platform Engineer (intern)
-    org: Coral-io
+    org: Tech startup
     what: Built bare-metal Kubernetes provisioning with Ansible, ArgoCD and Renovate. Hardened clusters with Kyverno and audit logging, plus Velero backups and Prometheus/Vector observability.
   - when: 2023
     role: Software Engineer (intern)
-    org: VERMEG
+    org: Fintech
     what: Spring Boot + React service that tracks changes on a large repo's main branch through the GitLab API, replacing manual review of deliveries.
   - when: 2022
     role: Software Engineer (intern)
-    org: Onetech Business Solutions
+    org: IT services
     what: GitLab CI pipeline for a Spring Boot microservices app and its deployment to Kubernetes.
 
 community:

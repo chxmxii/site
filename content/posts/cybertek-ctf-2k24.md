@@ -7,10 +7,10 @@ aliases: ["/writeups/CyberTEK-CTF-2k24/"]
 ---
 
 ### Intro
-Last weekend we ran a local CTF at TEKUP University: 30+ custom-authored challenges, 50+ teams, 140+ players. The feedback afterward was good. People actually enjoyed the challenges, which isn't a given.
+Last weekend we ran a local CTF at a university: 30+ custom-authored challenges, 50+ teams, 140+ players. The feedback afterward was good. People actually enjoyed the challenges, which isn't a given.
 
 ### About
-  - Event place: TEKUP University. 
+  - Event place: on campus, in person.
   - Event duration: `14hrs`.
   - Flag format: Securinets{.*}.
 
@@ -115,6 +115,6 @@ transform_file(input_image_path, output_image_path)
 ``` 
 ---
 ### Das Ende
-Thanks to everyone who made the event happen: Securinets TEKUP, the participants, and TEKUP University for hosting. Challenge files and more writeups live in my GitHub repo:
+Thanks to everyone who made the event happen: the security club, the participants, and the university for hosting. Challenge files and more writeups live in my GitHub repo:
 
 [github.com/chxmxii/CTF](https://github.com/chxmxii/CTF)
