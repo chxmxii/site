@@ -78,7 +78,7 @@
 
 <h2>Projects</h2>
 <ul>{{ range $me.projects }}
-  <li><a class="hl" href="{{ .url }}">{{ .name }}</a>: {{ .what }}{{ with .site }} (<a class="hl" href="{{ . }}">site</a>){{ end }}{{ with .why }}<br><span class="why">Why: {{ . }}</span>{{ end }}</li>{{ end }}
+  <li><a class="hl" href="{{ .url }}">{{ .name }}</a>: {{ .what }}{{ with .site }} (<a class="hl" href="{{ . }}">site</a>){{ end }}{{ with .why }}<span class="why">Why: {{ . }}</span>{{ end }}</li>{{ end }}
 </ul>
 
 <h2 class="label">Experience</h2>

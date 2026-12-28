@@ -27,6 +27,7 @@ projects:
     lang: go
     url: https://github.com/chxmxii/containershell
     what: Get a shell in any running container, distroless included. Falls back from exec to an ephemeral debug container to nsenter. Works with containerd, CRI-O, Docker and Podman.
+    why: "Distroless images ship without a shell, so kubectl exec fails right when you need to look inside. containershell still gets you in."
   - name: a3
     img: a3.png
     vid: a3
@@ -34,6 +35,7 @@ projects:
     url: https://github.com/chxmxii/a3
     site: https://chxmxii.github.io/a3/
     what: Modular, provider-agnostic cloud security assessment tool built on Steampipe. AWS and OCI.
+    why: "Reviewing a cloud account takes an inventory, a security check and a cost estimate, usually from different tools. a3 does all three in one run and writes the report."
   - name: clawup
     img: clawup.png
     vid: clawup
@@ -41,6 +43,7 @@ projects:
     url: https://github.com/chxmxii/clawup
     site: https://chxmxii.github.io/clawup/
     what: One command themes the whole terminal. Shell, prompt, tmux, git and Claude Code switch between 16 palettes together, with a status line where Clawd reacts to what Claude is doing. Old configs are backed up first.
+    why: "Theming a terminal means editing the shell, prompt, tmux, git and Claude Code configs one by one, and they drift apart. clawup keeps them on one palette."
   - name: kalypso
     img: kalypso.png
     vid: kalypso
@@ -56,6 +59,7 @@ projects:
     url: https://github.com/chxperiments/box
     site: https://chxperiments.github.io/box/
     what: Isolated runtimes for AI tools on Podman, Firecracker or Kata Containers.
+    why: "AI tools install, delete and break things. box runs them in a disposable microVM, so nothing on your machine changes."
   - name: kubegoros
     img: kubegoros.png
     vid: kubegoros
@@ -63,12 +67,14 @@ projects:
     url: https://github.com/chxmxii/kubegoros
     site: https://chxmxii.github.io/kubegoros/
     what: Multi-cluster Kubernetes homelab built with kubeadm, Ansible and ArgoCD.
+    why: "A home cluster built by hand is slow to set up and hard to rebuild. kubegoros makes it repeatable: Ansible and kubeadm build it, ArgoCD keeps it in sync."
   - name: kollektor
     img: kollektor.png
     vid: kollektor
     lang: go
     url: https://github.com/chxmxii/kollektor
     what: Forensic evidence collection for Kubernetes clusters.
+    why: "When you suspect a cluster is compromised, you need its state captured now, in one step, with a record of what was collected and what was changed."
   - name: kimo
     img: kimo.png
     vid: kimo
@@ -76,6 +82,7 @@ projects:
     url: https://github.com/kimo-ctf/kimo
     site: https://kimo-ctf.github.io/kimo/
     what: Kubernetes operator that manages CTF challenge instances, with a Helm chart and an Ansible plugin.
+    why: "A single shared challenge instance lets players get in each other's way. kimo gives each team its own instance, with a TTL and network isolation."
   - name: challengefile
     img: challengefile.png
     vid: challengefile
