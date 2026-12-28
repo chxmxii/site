@@ -541,6 +541,7 @@ a.c-shot:hover .c-open, a.c-shot:focus-visible .c-open { opacity: 1; transform: 
 .cv-hands svg { display: block; width: 100%; height: auto; }
 .cv-hands span { display: inline-block; margin-top: .8rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .cv-hands:hover span { text-decoration-thickness: 2px; }
+.cv-note { margin: 0 0 1rem; text-align: center; font-size: .82rem; color: var(--mute, #888); }
 
 /* text mode: pgp fingerprint under the contact links */
 .pgp { margin-top: -.6rem; font-size: .75rem; color: var(--mute); letter-spacing: .02em; word-spacing: .15em; overflow-wrap: anywhere; }

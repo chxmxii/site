@@ -5,8 +5,7 @@ email: chamsii.mouhib@gmail.com
 proton: "chamsii.mouhib@proton.me"
 # photo for the text-mode header: drop the file in assets/img/ and put its name here (e.g. me.jpg); leave empty for none
 photo: ""
-# CV linked from the ascii hands at the end of text mode; put the file at static/cv.pdf
-cv: /cv.pdf
+# resume: the hands at the end of text mode open a resume request to the proton address (no file is published)
 # OpenPGP fingerprint; the public key itself lives at static/pgp.asc. Leave empty to hide
 pgp: "0CBB E1A6 E0FE 6D54 35CF 9774 92FE 385A B343 2136"
 role: Platform · Cloud · Security
