@@ -25,7 +25,7 @@
     <h2 class="c-pname">{{ .name }}</h2>
     {{ with .img }}{{ $w := (resources.Get (printf "img/%s" .)).Resize "1600x webp q82" }}
     <a class="c-shot{{ if $p.logo }} c-logo{{ end }}" href="{{ $p.site | default $p.url }}" aria-label="Open {{ $p.name }}{{ if $p.site }} website{{ else }} on GitHub{{ end }}">{{ with $p.vid }}<video poster="{{ $w.RelPermalink }}" muted loop playsinline preload="none"><source src="{{ printf "video/%s.webm" . | relURL }}" type="video/webm"><source src="{{ printf "video/%s.mp4" . | relURL }}" type="video/mp4"></video>{{ else }}<img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt="" loading="lazy">{{ end }}<span class="c-open">{{ if $p.site }}visit site{{ else }}view on github{{ end }} ↗</span></a>{{ end }}
-    <div class="c-meta"><div>{{ if .img }}<h3>{{ .name }}</h3>{{ end }}<p>{{ .what }}</p></div><span class="c-go">{{ with .site }}<a href="{{ . }}">Visit site ↗</a>{{ end }}<a href="{{ .url }}">GitHub ↗</a></span><span>{{ .lang }}</span></div>
+    <div class="c-meta"><div>{{ if .img }}<h3>{{ .name }}</h3>{{ end }}<p>{{ .what }}</p>{{ with .why }}<p class="c-why"><b>why</b> {{ . }}</p>{{ end }}</div><span class="c-go">{{ with .site }}<a href="{{ . }}">Visit site ↗</a>{{ end }}<a href="{{ .url }}">GitHub ↗</a></span><span>{{ .lang }}</span></div>
   </div></section>
   {{ end }}
 
@@ -78,7 +78,7 @@
 
 <h2>Projects</h2>
 <ul>{{ range $me.projects }}
-  <li><a class="hl" href="{{ .url }}">{{ .name }}</a>: {{ .what }}{{ with .site }} (<a class="hl" href="{{ . }}">site</a>){{ end }}</li>{{ end }}
+  <li><a class="hl" href="{{ .url }}">{{ .name }}</a>: {{ .what }}{{ with .site }} (<a class="hl" href="{{ . }}">site</a>){{ end }}{{ with .why }}<br><span class="why">Why: {{ . }}</span>{{ end }}</li>{{ end }}
 </ul>
 
 <h2 class="label">Experience</h2>

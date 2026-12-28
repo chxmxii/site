@@ -19,6 +19,7 @@ links:
   # contact: false keeps a link out of "Get in touch" and the text-mode contact line (still in the blog footer)
   - { name: Spotify, url: "https://open.spotify.com/artist/14KuzLPV2nlreceeJmq9Js", contact: false }
 
+# why: optional, one or two sentences on the problem that started the project
 projects:
   - name: containershell
     img: containershell.png
@@ -47,6 +48,7 @@ projects:
     url: https://github.com/kalyppso/kalypso
     site: https://kalyppso.github.io/website/
     what: Desktop workspace for running and supervising AI agents. Sandboxes, secrets, budgets, policies and approvals.
+    why: I needed a way to govern my AI agents and make them reliable. Claude Code has a harness that does this, but an LLM running without one doesn't.
   - name: box
     img: box.png
     vid: box
