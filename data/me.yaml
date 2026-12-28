@@ -117,7 +117,7 @@ community:
     card: { url: "https://pwnsec.team/members/chxmxii/", img: "https://pwnsec.team/og/members/chxmxii.png", alt: "chxmxii, a proud member of PwnSec" }
   - when: 2022 – 2023
     role: Technical staff, founding team
-    org: Securinets Tekup
+    org: University security club
     what: Set up and ran the infrastructure for the club's CTF competitions, and looked after its media and website.
 
 # from credly.com/users/mouhib-chamsi; training: true = course badge, not an exam
@@ -150,4 +150,5 @@ certs:
 stack: [Kubernetes, OpenShift, Go, AWS, Azure, Terraform, Ansible, ArgoCD, Helm, Prometheus, Linux, Podman, GitLab CI, Kyverno, Python]
 
 education:
-  - { degree: "Engineer's degree, Computer Software Engineering (highest honours)", school: TEK-UP University of Digital Sciences, where: "Tunis, TN", when: 2019 – 2024 }
+  # school and where left out on purpose (anonymous site; they are on the resume)
+  - { degree: "Engineer's degree, Computer Software Engineering (highest honours)", when: 2019 – 2024 }

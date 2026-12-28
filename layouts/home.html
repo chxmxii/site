@@ -38,7 +38,7 @@
 
   <section class="c-sec c-edu">
     <h2 class="c-label">Education</h2>
-    {{ range $me.education }}<div class="fade"><span class="c-year">{{ .when }}</span><div><h3>{{ .degree }}</h3><p class="c-org">{{ .school }} · {{ .where }}</p></div></div>{{ end }}
+    {{ range $me.education }}<div class="fade"><span class="c-year">{{ .when }}</span><div><h3>{{ .degree }}</h3>{{ if .school }}<p class="c-org">{{ .school }}{{ with .where }} · {{ . }}{{ end }}</p>{{ end }}</div></div>{{ end }}
   </section>
 
   {{ with $me.community }}<section class="c-sec c-edu c-community">
@@ -88,7 +88,7 @@
 
 <h2 class="label">Education</h2>
 <ol class="timeline">{{ range $me.education }}
-  <li><div class="tl-meta">{{ .when }}</div><div><div class="tl-title">{{ .school }}</div><div class="tl-role">{{ .degree }} · {{ .where }}</div></div></li>{{ end }}
+  <li><div class="tl-meta">{{ .when }}</div><div><div class="tl-title">{{ .school | default .degree }}</div>{{ if .school }}<div class="tl-role">{{ .degree }}{{ with .where }} · {{ . }}{{ end }}</div>{{ end }}</div></li>{{ end }}
 </ol>
 
 {{ with $me.community }}<h2 class="label">Community</h2>
