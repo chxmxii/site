@@ -1,9 +1,9 @@
 baseURL = "https://chxmxii.vercel.app/"
 locale = "en"
-title = "Mouhib Chamsi"
+title = "Mouhib C."
 
 [params]
-  description = "Mouhib Chamsi: DevOps / platform engineer. Kubernetes, cloud security, Go tooling, CTFs."
+  description = "Mouhib C.: DevOps / platform engineer. Kubernetes, cloud security, Go tooling, CTFs."
 
 [markup.highlight]
   noClasses = false
