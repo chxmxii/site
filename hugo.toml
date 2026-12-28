@@ -3,7 +3,7 @@ locale = "en"
 title = "Mouhib Chamsi"
 
 [params]
-  description = "Mouhib Chamsi: DevOps / platform engineer from Tunis. Kubernetes, cloud security, Go tooling, CTFs."
+  description = "Mouhib Chamsi: DevOps / platform engineer. Kubernetes, cloud security, Go tooling, CTFs."
 
 [markup.highlight]
   noClasses = false
