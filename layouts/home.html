@@ -32,7 +32,7 @@
   <section class="c-sec c-work">
     <h2 class="c-label">Experience</h2>
     <ol class="c-timeline">{{ range $i, $w := $me.work }}
-      <li class="fade" style="--i: {{ $i }}"><span class="c-year">{{ .when }}</span><div><h3>{{ .role }}</h3><p class="c-org">{{ .org }}</p><p>{{ .what }}</p></div></li>{{ end }}
+      <li class="fade" style="--i: {{ $i }}"><span class="c-year">{{ .when }}</span><div><h3>{{ .role }}</h3>{{ with .org }}<p class="c-org">{{ . }}</p>{{ end }}<p>{{ .what }}</p></div></li>{{ end }}
     </ol>
   </section>
 
@@ -83,7 +83,7 @@
 
 <h2 class="label">Experience</h2>
 <ol class="timeline">{{ range $me.work }}
-  <li><div class="tl-meta">{{ .when }}</div><div><div class="tl-title">{{ .org }}</div><div class="tl-role">{{ .role }}</div><p>{{ .what }}</p></div></li>{{ end }}
+  <li><div class="tl-meta">{{ .when }}</div><div><div class="tl-title">{{ .org | default .role }}</div>{{ if .org }}<div class="tl-role">{{ .role }}</div>{{ end }}<p>{{ .what }}</p></div></li>{{ end }}
 </ol>
 
 <h2 class="label">Education</h2>

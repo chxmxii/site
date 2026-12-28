@@ -11,7 +11,7 @@ cv: /cv.pdf
 # OpenPGP fingerprint; the public key itself lives at static/pgp.asc. Leave empty to hide
 pgp: "0CBB E1A6 E0FE 6D54 35CF 9774 92FE 385A B343 2136"
 role: Platform · Cloud · Security
-about: "I'm a cloud infrastructure engineer at Vermeg in Tunis. Before that I spent two years on the infrastructure team at ODDO BHF. Most days it's Linux, Kubernetes and OpenShift, Terraform and Ansible. When the tooling I need doesn't exist, I write it in Go."
+about: "I'm a cloud infrastructure engineer at a fintech in Tunis. Before that I spent two years on the infrastructure team at ODDO BHF. Most days it's Linux, Kubernetes and OpenShift, Terraform and Ansible. When the tooling I need doesn't exist, I write it in Go."
 do:
   - { what: Platform engineering, how: "Kubernetes clusters from bare metal to managed, GitOps with ArgoCD and Helm, Renovate-driven upgrades." }
   - { what: Cloud & infrastructure as code, how: "AWS and Azure, provisioned with Terraform and configured with Ansible, so an environment can be rebuilt from the repo." }
@@ -88,10 +88,11 @@ projects:
 
 # when: shown as written; dates from linkedin.com/in/mouhib-chm
 work:
+  # current employer left unnamed on purpose: sector only
   - when: 2026 – now
     role: Cloud Infrastructure Engineer
-    org: Vermeg for Banking & Insurance Software
-    what: Cloud infrastructure for Vermeg's banking and insurance software. Terraform and cloud security.
+    org: Fintech, banking & insurance software
+    what: Cloud infrastructure for banking and insurance software. Terraform and cloud security.
   - when: 2024 – 2026
     role: Infrastructure Engineer
     org: ODDO BHF
